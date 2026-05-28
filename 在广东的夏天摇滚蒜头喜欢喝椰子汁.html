@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我喜欢喝椰子汁🥥</title>
+    <link href="https://autoglm-api.zhipuai.cn/ppt-proxy/https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2ECC71;
+            --secondary-color: #3498DB;
+            --accent-color: #F39C12;
+            --neutral-light: #ECF0F1;
+            --neutral-white: #FFFFFF;
+            --text-dark: #2C3E50;
+            --text-light: #7F8C8D;
+            --gradient-beach: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-tropical: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', 'Microsoft YaHei', sans-serif;
+            background-color: var(--neutral-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero区域 */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #11998e 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://autoglm-agent.aminer.cn/1c488f6a-8937-49c5-9c0f-feeeaf46b488.jpg') center/cover no-repeat;
+            opacity: 0.3;
+            animation: floatBg 20s ease-in-out infinite;
+        }
+
+        @keyframes floatBg {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .hero-description {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 500px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(-50%) rotate(0deg); }
+            50% { transform: translateY(-55%) rotate(5deg); }
+        }
+
+        .hero-image img {
+            width: 100%;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(46, 204, 113, 0.4);
+            animation: fadeInUp 1s ease-out 0.9s backwards;
+        }
+
+        .cta-button:hover {
+            background: #27ae60;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(46, 204, 113, 0.6);
+        }
+
+        /* 装饰元素 */
+        .coconut-decor {
+            position: absolute;
+            font-size: 60px;
+            animation: rotate 10s linear infinite;
+        }
+
+        .coconut-decor-1 { top: 20%; left: 5%; }
+        .coconut-decor-2 { bottom: 15%; right: 8%; animation-direction: reverse; }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 个人喜好部分 */
+        .personal-section {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .personal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .personal-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .personal-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .card-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .card-text {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .emoji-section {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 3rem;
+        }
+
+        /* 营养价值部分 */
+        .nutrition-section {
+            padding: 100px 0;
+            background: var(--gradient-tropical);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nutrition-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://autoglm-agent.aminer.cn/884caefb-64f0-4e50-866b-8a62fce60aba.jpg') center/cover no-repeat;
+            opacity: 0.1;
+        }
+
+        .nutrition-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .nutrition-item {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .nutrition-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .nutrition-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .nutrition-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .nutrition-label {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .nutrition-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .health-benefits {
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            background: white;
+            transform: translateY(-5px);
+        }
+
+        .benefit-title {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .benefit-text {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* 种类介绍部分 */
+        .types-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .type-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .type-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .type-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .type-card:hover .type-image {
+            transform: scale(1.1);
+        }
+
+        .type-content {
+            padding: 30px;
+            background: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .type-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .type-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .type-features {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .type-features li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        .type-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* 制作方式部分 */
+        .preparation-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .preparation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .preparation-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .preparation-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .preparation-header {
+            padding: 30px;
+            background: var(--gradient-tropical);
+            color: white;
+        }
+
+        .preparation-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .preparation-subtitle {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .preparation-steps {
+            padding: 30px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .step-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .step-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* 文化意义部分 */
+        .culture-section {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .culture-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .culture-card:hover {
+            border-color: var(--primary-color);
+            background: rgba(46, 204, 113, 0.05);
+        }
+
+        .culture-flag {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .culture-region {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .culture-desc {
+            color: var(--text-light);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .culture-quote {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 10px;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+
+        /* 创新饮用方式 */
+        .innovation-section {
+            padding: 100px 0;
+            background: var(--gradient-beach);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .innovation-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://autoglm-agent.aminer.cn/d48febe0-401e-4677-a5da-20abe93f7ee5.jpg') center/cover no-repeat;
+            opacity: 0.15;
+        }
+
+        .innovation-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .innovation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .innovation-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .innovation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .innovation-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        .innovation-body {
+            padding: 30px;
+            color: var(--text-dark);
+        }
+
+        .innovation-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .innovation-recipe {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .innovation-recipe li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .innovation-recipe li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+        }
+
+        /* 个人感受部分 */
+        .personal-feeling-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .feeling-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #fff5f5 0%, #fff0f5 100%);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(46, 204, 113, 0.2);
+            position: relative;
+        }
+
+        .feeling-quote {
+            font-size: 60px;
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: rgba(46, 204, 113, 0.2);
+            line-height: 1;
+        }
+
+        .feeling-text {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--text-dark);
+            text-align: justify;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feeling-signature {
+            text-align: right;
+            margin-top: 30px;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* 互动投票 */
+        .poll-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .poll-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            color: var(--text-dark);
+        }
+
+        .poll-question {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .poll-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .poll-option {
+            padding: 20px;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .poll-option:hover {
+            border-color: var(--primary-color);
+            background: rgba(46, 204, 113, 0.05);
+        }
+
+        .poll-option.selected {
+            border-color: var(--primary-color);
+            background: rgba(46, 204, 113, 0.1);
+        }
+
+        .poll-bar {
+            height: 6px;
+            background: var(--primary-color);
+            border-radius: 3px;
+            margin-top: 10px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .poll-option.voted .poll-bar {
+            opacity: 1;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .nutrition-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .types-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .culture-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .innovation-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            .personal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nutrition-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .health-benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .preparation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .culture-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .innovation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feeling-card {
+                padding: 30px;
+            }
+        }
+
+        /* 滚动动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 波浪装饰 */
+        .wave {
+            position: absolute;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%23ffffff" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            bottom: -1px;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-icon">🥥</span>
+                    我喜欢椰子汁
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#personal">个人喜好</a></li>
+                    <li><a href="#nutrition">营养价值</a></li>
+                    <li><a href="#types">种类介绍</a></li>
+                    <li><a href="#preparation">制作方式</a></li>
+                    <li><a href="#culture">文化意义</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero区域 -->
+    <section class="hero">
+        <div class="coconut-decor coconut-decor-1">🌴</div>
+        <div class="coconut-decor coconut-decor-2">🥥</div>
+        
+        <div class="container hero-content">
+            <h1 class="hero-title">我喜欢喝椰子汁🥥</h1>
+            <p class="hero-subtitle">热带的琼浆玉液，大自然的馈赠</p>
+            <p class="hero-description">
+                清澈甘甜的汁液滑过喉咙，瞬间带走所有燥热，仿佛置身于热带海滩之间。
+                每一口都是大自然的恩赐，每一滴都承载着热带的阳光与海风。
+            </p>
+            <a href="#personal" class="cta-button">探索椰子汁的世界</a>
+        </div>
+    </section>
+
+    <!-- 个人喜好部分 -->
+    <section class="personal-section" id="personal">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>为什么我喜欢椰子汁</h2>
+                <p>每一杯椰子汁都是一次热带之旅，让我感受大海的呼吸和阳光的温暖</p>
+            </div>
+
+            <div class="personal-grid">
+                <div class="personal-card fade-in">
+                    <span class="card-icon">💧</span>
+                    <h3 class="card-title">天然解渴</h3>
+                    <p class="card-text">
+                        夏日炎炎，一杯冰镇椰子汁是最佳选择。清甜中带着淡淡的青草香，瞬间解渴，
+                        比任何运动饮料都更健康、更天然。
+                    </p>
+                </div>
+
+                <div class="personal-card fade-in">
+                    <span class="card-icon">🌿</span>
+                    <h3 class="card-title">营养丰富</h3>
+                    <p class="card-text">
+                        被誉为"天然电解质饮料"，富含钾、镁、维生素C等营养成分。
+                        每一口都是大自然的完美配方，运动后补充体力再合适不过。
+                    </p>
+                </div>
+
+                <div class="personal-card fade-in">
+                    <span class="card-icon">🏖️</span>
+                    <h3 class="card-title">热带风情</h3>
+                    <p class="card-text">
+                        饮用椰子汁让我想起热带海滩，碧蓝海水、白色沙滩、摇曳的椰树。
+                        即使身在都市，也能通过一杯椰子汁感受度假的惬意。
+                    </p>
+                </div>
+            </div>
+
+            <div class="emoji-section fade-in">
+                🥥🌴☀️🌊🏝️💦🍃
+            </div>
+        </div>
+    </section>
+
+    <!-- 营养价值部分 -->
+    <section class="nutrition-section" id="nutrition">
+        <div class="wave"></div>
+        <div class="container nutrition-content">
+            <div class="section-title fade-in">
+                <h2 style="color: white;">椰子汁的营养宝库</h2>
+                <p style="color: rgba(255,255,255,0.9);">大自然的运动饮料，完美的健康配方</p>
+            </div>
+
+            <div class="nutrition-grid">
+                <div class="nutrition-item fade-in">
+                    <span class="nutrition-icon">⚡</span>
+                    <div class="nutrition-value">475mg</div>
+                    <div class="nutrition-label">钾含量/100ml</div>
+                    <p class="nutrition-desc">钾含量丰富，调节电解质平衡，被誉为"可以喝的血液"</p>
+                </div>
+
+                <div class="nutrition-item fade-in">
+                    <span class="nutrition-icon">💧</span>
+                    <div class="nutrition-value">94%</div>
+                    <div class="nutrition-label">水分含量</div>
+                    <p class="nutrition-desc">高水分含量，是理想的补水选择，比商业运动饮料更健康</p>
+                </div>
+
+                <div class="nutrition-item fade-in">
+                    <span class="nutrition-icon">🔥</span>
+                    <div class="nutrition-value">19-24</div>
+                    <div class="nutrition-label">热量/100ml</div>
+                    <p class="nutrition-desc">低热量高水分，天然糖分能快速补充能量，适合减肥人士</p>
+                </div>
+
+                <div class="nutrition-item fade-in">
+                    <span class="nutrition-icon">💪</span>
+                    <div class="nutrition-value">丰富</div>
+                    <div class="nutrition-label">维生素C</div>
+                    <p class="nutrition-desc">富含维生素C和B族维生素，参与人体多项代谢活动，增强免疫力</p>
+                </div>
+            </div>
+
+            <div class="health-benefits">
+                <div class="benefit-card fade-in">
+                    <h3 class="benefit-title">🩺 天然利尿剂</h3>
+                    <p class="benefit-text">
+                        椰子汁含有丰富的钾元素，能帮助调节体内电解质平衡，促进尿液排出，
+                        有效减轻水肿症状。是传统医学中常用的利尿消肿天然疗法。
+                    </p>
+                </div>
+
+                <div class="benefit-card fade-in">
+                    <h3 class="benefit-title">🏃 运动补水专家</h3>
+                    <p class="benefit-text">
+                        其电解质组成与专业运动饮料相似，但完全天然，无添加剂。
+                        研究表明，椰子水能有效补充运动流失的体液和电解质，且不会引起肠胃不适。
+                    </p>
+                </div>
+
+                <div class="benefit-card fade-in">
+                    <h3 class="benefit-title">🌿 肠道健康守护者</h3>
+                    <p class="benefit-text">
+                        椰子水中的膳食纤维有助于促进肠道蠕动，预防便秘，
+                        同时其抗菌特性还能抑制有害细菌生长，维护肠道微生态平衡。
+                    </p>
+                </div>
+
+                <div class="benefit-card fade-in">
+                    <h3 class="benefit-title">❤️ 心血管卫士</h3>
+                    <p class="benefit-text">
+                        虽然椰子水脂肪含量极低，但其特有的脂肪酸成分有助于降低血脂，
+                        预防高血脂症，间接保护心血管健康。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 种类介绍部分 -->
+    <section class="types-section" id="types">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>椰子家族大揭秘</h2>
+                <p>不同椰汁的特色之旅，每一种都有独特的魅力</p>
+            </div>
+
+            <div class="types-grid">
+                <div class="type-card fade-in">
+                    <img src="https://autoglm-agent.aminer.cn/1c488f6a-8937-49c5-9c0f-feeeaf46b488.jpg" alt="椰青" class="type-image">
+                    <div class="type-content">
+                        <span class="type-badge">推荐</span>
+                        <h3 class="type-title">椰青（嫩椰子）</h3>
+                        <p style="color: var(--text-light); margin-bottom: 15px;">
+                            清甜的夏日精灵，还未完全成熟的椰子，带来最纯粹的椰子风味
+                        </p>
+                        <ul class="type-features">
+                            <li>外观呈嫩绿色，皮薄肉嫩</li>
+                            <li>汁水清澈透明，清甜带青草香</li>
+                            <li>采摘后6-8小时内饮用最佳</li>
+                            <li>水分含量最高，补水首选</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="type-card fade-in">
+                    <img src="https://autoglm-agent.aminer.cn/62536823-fa1f-4369-807b-3097af9e5f3a.jpg" alt="老椰子" class="type-image">
+                    <div class="type-content">
+                        <span class="type-badge">经典</span>
+                        <h3 class="type-title">老椰子</h3>
+                        <p style="color: var(--text-light); margin-bottom: 15px;">
+                            醇厚时间的味道，完全成熟的椰子，经历了阳光雨露的洗礼
+                        </p>
+                        <ul class="type-features">
+                            <li>外观呈棕黄色，外壳坚硬</li>
+                            <li>椰汁浓稠，甜度更高</li>
+                            <li>椰肉纤维感强，香气浓郁</li>
+                            <li>常温保存2-7天</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="type-card fade-in">
+                    <img src="https://autoglm-agent.aminer.cn/4fd178ad-5df4-4166-8349-d92ad03d3d43.jpg" alt="椰奶" class="type-image">
+                    <div class="type-content">
+                        <span class="type-badge">特色</span>
+                        <h3 class="type-title">椰奶</h3>
+                        <p style="color: var(--text-light); margin-bottom: 15px;">
+                            丝滑浓郁的口感，椰子水与成熟椰肉混合研磨而成
+                        </p>
+                        <ul class="type-features">
+                            <li>乳白色液体，脂肪含量高</li>
+                            <li>口感丝滑浓郁</li>
+                            <li>富含脂肪和蛋白质</li>
+                            <li>适合烹饪、制作奶茶</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 制作方式部分 -->
+    <section class="preparation-section" id="preparation">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>椰子汁的制作工艺</h2>
+                <p>从椰果到琼浆，传统与现代工艺的完美结合</p>
+            </div>
+
+            <div class="preparation-grid">
+                <div class="preparation-card fade-in">
+                    <div class="preparation-header">
+                        <h3 class="preparation-title">🌴 传统饮用方式</h3>
+                        <p class="preparation-subtitle">最自然、最美味的品尝方法</p>
+                    </div>
+                    <div class="preparation-steps">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>挑选椰青</h4>
+                                <p>选择皮色翠绿、重量较重的椰青，这通常意味着汁水更充足</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>开启椰子</h4>
+                                <p>使用专门的开椰工具，在椰青顶部开一个小孔，保持椰汁不流失</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>享受美味</h4>
+                                <p>插入吸管，慢慢享用这天然的美味，最佳饮用时间是开椰后2小时内</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h4>椰肉搭配</h4>
+                                <p>用勺子挖出椰肉，与椰水一起食用，椰肉Q弹爽滑，营养丰富</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preparation-card fade-in">
+                    <div class="preparation-header">
+                        <h3 class="preparation-title">🏭 现代加工工艺</h3>
+                        <p class="preparation-subtitle">科技让椰子汁更便捷、更安全</p>
+                    </div>
+                    <div class="preparation-steps">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>NFC技术</h4>
+                                <p>采用超高温瞬时灭菌技术，最大限度保留天然风味和营养成分</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>浓缩稀释工艺</h4>
+                                <p>先浓缩再稀释还原，更好地保存风味，但可能导致部分营养成分损失</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>无菌冷灌装</h4>
+                                <p>在无菌环境下低温灌装，既保证安全，又最大程度保留天然口感</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h4>质量检测</h4>
+                                <p>经过严格的卫生和安全检测，确保产品符合食品安全标准</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文化意义部分 -->
+    <section class="culture-section" id="culture">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>椰子汁的文化密码</h2>
+                <p>跨越千年的传承，连接世界的热带风情</p>
+            </div>
+
+            <div class="culture-grid">
+                <div class="culture-card fade-in">
+                    <span class="culture-flag">🇹🇭</span>
+                    <h3 class="culture-region">泰国文化</h3>
+                    <p class="culture-desc">
+                        在泰国，椰青是重要的祭品，用于佛教仪式供奉。
+                        椰子是传统婚礼中不可或缺的元素，象征纯洁与多产。
+                    </p>
+                    <div class="culture-quote">"椰子，泰国文化的神圣象征"</div>
+                </div>
+
+                <div class="culture-card fade-in">
+                    <span class="culture-flag">🇨🇳</span>
+                    <h3 class="culture-region">海南文化</h3>
+                    <p class="culture-desc">
+                        作为中国唯一的热带省份，海南人饮用椰子汁的历史可追溯到千年前。
+                        苏轼曾写下"椰树之上采琼浆"的诗句。
+                    </p>
+                    <div class="culture-quote">"海南人的待客之道，从一杯椰子汁开始"</div>
+                </div>
+
+                <div class="culture-card fade-in">
+                    <span class="culture-flag">🇮🇳</span>
+                    <h3 class="culture-region">印度文化</h3>
+                    <p class="culture-desc">
+                        在印度教中，椰子汁是祭祀中的重要供品。
+                        阿育吠陀医学将其视为平衡体液的重要饮品。
+                    </p>
+                    <div class="culture-quote">"椰子，印度教中湿婆神的象征"</div>
+                </div>
+
+                <div class="culture-card fade-in">
+                    <span class="culture-flag">🇧🇷</span>
+                    <h3 class="culture-region">拉美文化</h3>
+                    <p class="culture-desc">
+                        在加勒比海地区，椰子汁与朗姆酒的结合成为经典。
+                        巴西的Caipirinha经常与椰子汁搭配，是国饮之一。
+                    </p>
+                    <div class="culture-quote">"椰子与朗姆酒，热带风情的浪漫融合"</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 创新饮用方式部分 -->
+    <section class="innovation-section">
+        <div class="wave"></div>
+        <div class="container innovation-content">
+            <div class="section-title fade-in">
+                <h2 style="color: white;">创新饮用方式</h2>
+                <p style="color: rgba(255,255,255,0.9);">探索味蕾的新大陆，椰子汁的无限可能</p>
+            </div>
+
+            <div class="innovation-grid">
+                <div class="innovation-card fade-in">
+                    <div class="innovation-image">🍹</div>
+                    <div class="innovation-body">
+                        <h3 class="innovation-title">椰子水气泡水</h3>
+                        <p style="color: var(--text-light);">无酒精的椰子鸡尾酒，清爽解腻</p>
+                        <ul class="innovation-recipe">
+                            <li>椰子水与苏打水按1:1混合</li>
+                            <li>加入新鲜柠檬片装饰</li>
+                            <li>添加薄荷叶增添清新感</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="innovation-card fade-in">
+                    <div class="innovation-image">☕</div>
+                    <div class="innovation-body">
+                        <h3 class="innovation-title">椰子水咖啡拿铁</h3>
+                        <p style="color: var(--text-light);">椰香与咖啡的完美融合</p>
+                        <ul class="innovation-recipe">
+                            <li>用椰子水代替牛奶</li>
+                            <li>加入浓缩咖啡</li>
+                            <li>可加少许蜂蜜调味</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="innovation-card fade-in">
+                    <div class="innovation-image">🥘</div>
+                    <div class="innovation-body">
+                        <h3 class="innovation-title">椰子水炖汤</h3>
+                        <p style="color: var(--text-light);">为汤品增添天然甜味</p>
+                        <ul class="innovation-recipe">
+                            <li>用椰子水代替清水</li>
+                            <li>炖煮鸡肉或排骨</li>
+                            <li>汤色清甜，口感丰富</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 个人感受部分 -->
+    <section class="personal-feeling-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>我的椰子汁情缘</h2>
+                <p>一段关于热带、自然与美好的个人感受</p>
+            </div>
+
+            <div class="feeling-card fade-in">
+                <span class="feeling-quote">"</span>
+                <div class="feeling-text">
+                    还记得第一次喝到新鲜椰子汁的那一刻，仿佛打开了新世界的大门。清澈甘甜的汁液滑过喉咙，
+                    瞬间带走夏日的燥热，让我仿佛置身于热带海滩，感受着海风的轻抚和阳光的温暖。
+                    <br><br>
+                    从那以后，椰子汁就成了我生活中不可或缺的一部分。无论是在炎炎夏日里的一杯冰镇椰汁，
+                    还是在疲惫工作后的一口清甜椰水，它总能给我带来身心的放松和愉悦。
+                    <br><br>
+                    我喜欢椰子汁不仅因为它的美味，更因为它所代表的生活态度——回归自然、拥抱健康、享受简单。
+                    每一口椰子汁都是大自然的馈赠，提醒着我要珍惜这些简单而美好的事物。
+                    <br><br>
+                    椰子汁对我来说，不仅仅是一种饮品，更是一种生活方式的象征。它让我即使在繁忙的都市生活中，
+                    也能感受到热带的阳光、海滩和自由。
+                </div>
+                <div class="feeling-signature">
+                    —— 一位椰子汁爱好者
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 互动投票 -->
+    <section class="poll-section">
+        <div class="container">
+            <div class="poll-container fade-in">
+                <h3 class="poll-question">🥥 你最喜欢哪种椰子汁？</h3>
+                <div class="poll-options">
+                    <div class="poll-option" data-votes="45">
+                        <div>
+                            <strong>新鲜椰青</strong>
+                            <span style="color: var(--text-light); font-size: 0.9rem;">- 清甜淡雅</span>
+                        </div>
+                        <span class="vote-percentage">45%</span>
+                        <div class="poll-bar" style="width: 45%;"></div>
+                    </div>
+                    <div class="poll-option" data-votes="30">
+                        <div>
+                            <strong>老椰子</strong>
+                            <span style="color: var(--text-light); font-size: 0.9rem;">- 醇厚浓郁</span>
+                        </div>
+                        <span class="vote-percentage">30%</span>
+                        <div class="poll-bar" style="width: 30%;"></div>
+                    </div>
+                    <div class="poll-option" data-votes="25">
+                        <div>
+                            <strong>椰奶</strong>
+                            <span style="color: var(--text-light); font-size: 0.9rem;">- 丝滑浓郁</span>
+                        </div>
+                        <span class="vote-percentage">25%</span>
+                        <div class="poll-bar" style="width: 25%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">🥥 我喜欢椰子汁</div>
+            <ul class="footer-links">
+                <li><a href="#personal">个人喜好</a></li>
+                <li><a href="#nutrition">营养价值</a></li>
+                <li><a href="#types">种类介绍</a></li>
+                <li><a href="#preparation">制作方式</a></li>
+                <li><a href="#culture">文化意义</a></li>
+            </ul>
+            <p class="footer-copyright">作者: 摇滚蒜头制作 Copyright © 2025 摇滚蒜头. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 淡入动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 投票互动
+        const pollOptions = document.querySelectorAll('.poll-option');
+        let hasVoted = false;
+
+        pollOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                if (hasVoted) return;
+                hasVoted = true;
+
+                // 移除所有选中状态
+                pollOptions.forEach(opt => opt.classList.remove('selected'));
+                // 添加当前选中状态
+                this.classList.add('selected');
+
+                // 显示投票结果
+                pollOptions.forEach(opt => {
+                    opt.classList.add('voted');
+                    const votes = opt.dataset.votes;
+                    const bar = opt.querySelector('.poll-bar');
+                    bar.style.width = votes + '%';
+                    bar.style.transition = 'width 1s ease-out';
+                });
+            });
+        });
+
+        // 添加鼠标悬停效果
+        document.querySelectorAll('.card-icon, .nutrition-icon, .culture-flag').forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.2) rotate(5deg)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            icon.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        // 添加椰子掉落动画
+        function createCoconut() {
+            const coconut = document.createElement('div');
+            coconut.innerHTML = '🥥';
+            coconut.style.position = 'fixed';
+            coconut.style.left = Math.random() * 100 + 'vw';
+            coconut.style.top = '-50px';
+            coconut.style.fontSize = '30px';
+            coconut.style.zIndex = '9999';
+            coconut.style.pointerEvents = 'none';
+            coconut.style.opacity = '0.8';
+            document.body.appendChild(coconut);
+
+            let posY = -50;
+            let posX = parseFloat(coconut.style.left);
+            let rotation = 0;
+
+            function fall() {
+                posY += 3;
+                posX += Math.sin(posY * 0.02) * 2;
+                rotation += 5;
+                
+                coconut.style.top = posY + 'px';
+                coconut.style.left = posX + 'px';
+                coconut.style.transform = `rotate(${rotation}deg)`;
+
+                if (posY < window.innerHeight + 50) {
+                    requestAnimationFrame(fall);
+                } else {
+                    coconut.remove();
+                }
+            }
+
+            fall();
+        }
+
+        // 每隔一段时间掉落椰子
+        setInterval(createCoconut, 5000);
+    </script>
+</body>
+</html>
